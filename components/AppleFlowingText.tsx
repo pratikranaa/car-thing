@@ -45,7 +45,9 @@ const AppleFlowingText: React.FC<AppleFlowingTextProps> = ({
   const [isActive, setIsActive] = useState(trigger === 'load');
 
   // Get gradient colors
-  const colors = customColors || gradientPresets[gradientPreset] || gradientPresets['blue-purple'];
+  const colors = customColors || 
+    (gradientPreset && gradientPreset !== 'custom' ? gradientPresets[gradientPreset as keyof typeof gradientPresets] : null) || 
+    gradientPresets['blue-purple'];
   
   // Create seamless gradient for animation
   const seamlessColors = [...colors, colors[0]];

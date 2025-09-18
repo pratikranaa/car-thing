@@ -21,7 +21,7 @@ const FlowingText: React.FC<FlowingTextProps> = ({
   className = '',
   as: Component = 'span'
 }) => {
-  const textRef = useRef<HTMLElement>(null);
+  const textRef = useRef<any>(null);
   const [isVisible, setIsVisible] = useState(!triggerOnScroll);
   const [isHovered, setIsHovered] = useState(false);
 

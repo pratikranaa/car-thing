@@ -10,6 +10,7 @@ interface AppleFeatureCardProps {
   href?: string;
   onClick?: () => void;
   className?: string;
+  style?: React.CSSProperties;
 }
 
 const AppleFeatureCard: React.FC<AppleFeatureCardProps> = ({
@@ -19,6 +20,7 @@ const AppleFeatureCard: React.FC<AppleFeatureCardProps> = ({
   href,
   onClick,
   className = '',
+  style,
 }) => {
   return (
     <AppleCard
@@ -28,6 +30,7 @@ const AppleFeatureCard: React.FC<AppleFeatureCardProps> = ({
       href={href}
       onClick={onClick}
       className={`apple-feature-card ${className}`}
+      style={style}
     >
       <div className="apple-card-icon">
         {icon}
