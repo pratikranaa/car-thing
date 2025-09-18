@@ -1,0 +1,332 @@
+/* Apple Card System */
+/* Based on Apple's card design patterns */
+
+/* Base Card Styles */
+.apple-card {
+  display: block;
+  border-radius: var(--apple-radius-lg);
+  transition: all var(--apple-duration-normal) var(--apple-ease-out);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Card Variants */
+
+/* Elevated Card - Default Apple card with shadow */
+.apple-card-elevated {
+  background-color: var(--apple-bg-elevated);
+  border: 1px solid var(--apple-border-primary);
+  box-shadow: var(--apple-shadow-md);
+}
+
+/* Flat Card - No shadow, subtle border */
+.apple-card-flat {
+  background-color: var(--apple-bg-elevated);
+  border: 1px solid var(--apple-border-primary);
+  box-shadow: none;
+}
+
+/* Outlined Card - Prominent border, no background */
+.apple-card-outlined {
+  background-color: transparent;
+  border: 2px solid var(--apple-border-secondary);
+  box-shadow: none;
+}
+
+/* Glass Card - Translucent with blur effect */
+.apple-card-glass {
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--apple-shadow-lg);
+}
+
+/* Card Padding Variants */
+.apple-card-padding-none {
+  padding: 0;
+}
+
+.apple-card-padding-small {
+  padding: var(--apple-spacing-md);
+}
+
+.apple-card-padding-medium {
+  padding: var(--apple-spacing-lg);
+}
+
+.apple-card-padding-large {
+  padding: var(--apple-spacing-xl);
+}
+
+/* Card States */
+.apple-card-hoverable:hover {
+  transform: translateY(-2px);
+}
+
+.apple-card-elevated.apple-card-hoverable:hover {
+  box-shadow: var(--apple-shadow-lg);
+}
+
+.apple-card-flat.apple-card-hoverable:hover {
+  box-shadow: var(--apple-shadow-sm);
+}
+
+.apple-card-outlined.apple-card-hoverable:hover {
+  border-color: var(--apple-blue);
+  box-shadow: 0 0 0 1px var(--apple-blue);
+}
+
+.apple-card-glass.apple-card-hoverable:hover {
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--apple-shadow-xl);
+}
+
+.apple-card-clickable {
+  cursor: pointer;
+}
+
+.apple-card-clickable:active {
+  transform: translateY(0);
+}
+
+/* Card Content Components */
+.apple-card-header {
+  padding: var(--apple-spacing-lg) var(--apple-spacing-lg) 0;
+}
+
+.apple-card-body {
+  padding: var(--apple-spacing-lg);
+}
+
+.apple-card-footer {
+  padding: 0 var(--apple-spacing-lg) var(--apple-spacing-lg);
+  margin-top: auto;
+}
+
+.apple-card-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--apple-radius-md);
+}
+
+.apple-card-image-full {
+  border-radius: 0;
+  margin: calc(-1 * var(--apple-spacing-lg));
+  margin-bottom: var(--apple-spacing-lg);
+  width: calc(100% + 2 * var(--apple-spacing-lg));
+}
+
+.apple-card-title {
+  font-family: var(--apple-font-display);
+  font-size: var(--apple-text-xl);
+  font-weight: var(--apple-font-weight-semibold);
+  color: var(--apple-text-primary);
+  margin-bottom: var(--apple-spacing-sm);
+  line-height: var(--apple-leading-tight);
+}
+
+.apple-card-subtitle {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-base);
+  font-weight: var(--apple-font-weight-medium);
+  color: var(--apple-text-secondary);
+  margin-bottom: var(--apple-spacing-md);
+}
+
+.apple-card-description {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-base);
+  font-weight: var(--apple-font-weight-regular);
+  color: var(--apple-text-primary);
+  line-height: var(--apple-leading-relaxed);
+}
+
+.apple-card-meta {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-sm);
+  font-weight: var(--apple-font-weight-regular);
+  color: var(--apple-text-tertiary);
+  margin-top: var(--apple-spacing-md);
+}
+
+/* Card Layouts */
+.apple-card-horizontal {
+  display: flex;
+  align-items: center;
+  gap: var(--apple-spacing-lg);
+}
+
+.apple-card-horizontal .apple-card-image {
+  flex-shrink: 0;
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+}
+
+.apple-card-horizontal .apple-card-content {
+  flex: 1;
+}
+
+/* Card Grid Layouts */
+.apple-card-grid {
+  display: grid;
+  gap: var(--apple-spacing-lg);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.apple-card-grid-2 {
+  display: grid;
+  gap: var(--apple-spacing-lg);
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.apple-card-grid-3 {
+  display: grid;
+  gap: var(--apple-spacing-lg);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+@media (min-width: 768px) {
+  .apple-card-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .apple-card-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Feature Card - Special styling for feature sections */
+.apple-feature-card {
+  text-align: center;
+  padding: var(--apple-spacing-2xl);
+}
+
+.apple-feature-card .apple-card-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--apple-spacing-lg);
+  color: var(--apple-blue);
+}
+
+.apple-feature-card .apple-card-title {
+  font-size: var(--apple-text-2xl);
+  margin-bottom: var(--apple-spacing-md);
+}
+
+/* Blog Card - Special styling for blog posts */
+.apple-blog-card {
+  overflow: hidden;
+}
+
+.apple-blog-card .apple-card-image {
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 0;
+  margin: calc(-1 * var(--apple-spacing-lg));
+  margin-bottom: var(--apple-spacing-lg);
+  width: calc(100% + 2 * var(--apple-spacing-lg));
+}
+
+.apple-blog-card .apple-card-title {
+  font-size: var(--apple-text-lg);
+  margin-bottom: var(--apple-spacing-sm);
+}
+
+.apple-blog-card .apple-card-description {
+  font-size: var(--apple-text-sm);
+  color: var(--apple-text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Product Card - For car listings */
+.apple-product-card {
+  overflow: hidden;
+}
+
+.apple-product-card .apple-card-image {
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 0;
+  margin: calc(-1 * var(--apple-spacing-lg));
+  margin-bottom: var(--apple-spacing-lg);
+  width: calc(100% + 2 * var(--apple-spacing-lg));
+}
+
+.apple-product-card .apple-card-price {
+  font-family: var(--apple-font-display);
+  font-size: var(--apple-text-2xl);
+  font-weight: var(--apple-font-weight-semibold);
+  color: var(--apple-blue);
+  margin-bottom: var(--apple-spacing-sm);
+}
+
+.apple-product-card .apple-card-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--apple-spacing-sm);
+  margin-top: var(--apple-spacing-md);
+}
+
+.apple-product-card .apple-card-spec {
+  font-size: var(--apple-text-xs);
+  color: var(--apple-text-tertiary);
+  background-color: var(--apple-bg-secondary);
+  padding: var(--apple-spacing-xs) var(--apple-spacing-sm);
+  border-radius: var(--apple-radius-sm);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .apple-card-padding-large {
+    padding: var(--apple-spacing-lg);
+  }
+  
+  .apple-card-padding-medium {
+    padding: var(--apple-spacing-md);
+  }
+  
+  .apple-feature-card {
+    padding: var(--apple-spacing-xl);
+  }
+  
+  .apple-card-horizontal {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .apple-card-horizontal .apple-card-image {
+    width: 100%;
+    max-width: 200px;
+  }
+}
+
+/* Dark Mode Adjustments */
+@media (prefers-color-scheme: dark) {
+  .apple-card-glass {
+    background-color: rgba(28, 28, 30, 0.8);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .apple-card-glass.apple-card-hoverable:hover {
+    background-color: rgba(28, 28, 30, 0.9);
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .apple-card {
+    transition: none;
+  }
+  
+  .apple-card-hoverable:hover {
+    transform: none;
+  }
+}

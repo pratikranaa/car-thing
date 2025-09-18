@@ -1,0 +1,204 @@
+/* Apple Design System Animations */
+/* Advanced flowing color effects and transitions */
+
+/* Enhanced Flowing Text Animations */
+@keyframes apple-text-gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 100% 50%;
+  }
+  50% {
+    background-position: 200% 50%;
+  }
+  75% {
+    background-position: 300% 50%;
+  }
+  100% {
+    background-position: 400% 50%;
+  }
+}
+
+@keyframes apple-underline-flow {
+  0% {
+    transform: translateX(-100%) scaleX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(0%) scaleX(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateX(50%) scaleX(0.5);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes apple-gradient-pulse {
+  0%, 100% {
+    background-position: 0% 50%;
+    opacity: 0.8;
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 1;
+  }
+}
+
+@keyframes apple-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Apple Flowing Text Component Styles */
+.apple-flowing-text-container {
+  position: relative;
+  display: inline-block;
+}
+
+.apple-flowing-text {
+  position: relative;
+  display: inline-block;
+  background-size: 400% 100%;
+  transition: all var(--apple-duration-normal) var(--apple-ease-out);
+}
+
+.apple-flowing-text:hover {
+  transform: scale(1.02);
+}
+
+.apple-flowing-underline {
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 2px;
+  transform-origin: center;
+}
+
+/* Apple Gradient Text Utilities */
+.apple-gradient-text {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  position: relative;
+  display: inline-block;
+}
+
+/* Fallback for browsers that don't support background-clip: text */
+@supports not (-webkit-background-clip: text) {
+  .apple-gradient-text {
+    color: var(--apple-blue);
+    -webkit-text-fill-color: unset;
+  }
+}
+
+/* Hover Effects for Flowing Text */
+.apple-flowing-text-container:hover .apple-flowing-text {
+  animation-play-state: paused;
+}
+
+.apple-flowing-text-container:hover .apple-flowing-underline {
+  animation-duration: 1s;
+}
+
+/* Responsive Animation Performance */
+@media (prefers-reduced-motion: reduce) {
+  .apple-flowing-text,
+  .apple-flowing-underline,
+  .apple-gradient-text {
+    animation: none !important;
+  }
+  
+  .apple-flowing-text {
+    background-position: 0% 50% !important;
+  }
+}
+
+/* High Performance Mode for Mobile */
+@media (max-width: 768px) {
+  .apple-flowing-text,
+  .apple-flowing-underline {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+  }
+}
+
+/* Apple Shimmer Effect */
+.apple-shimmer-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.apple-shimmer-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  animation: apple-shimmer 2s ease-in-out infinite;
+  z-index: 1;
+}
+
+/* Apple Pulse Gradient */
+.apple-pulse-gradient {
+  animation: apple-gradient-pulse 2s ease-in-out infinite;
+}
+
+/* Apple Text Effects Combinations */
+.apple-hero-text {
+  font-family: var(--apple-font-display);
+  font-weight: var(--apple-font-weight-bold);
+  background: var(--apple-flow-gradient-1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 400% 100%;
+  animation: apple-text-gradient-flow 4s ease-in-out infinite;
+}
+
+.apple-subtitle-text {
+  font-family: var(--apple-font-display);
+  font-weight: var(--apple-font-weight-medium);
+  background: var(--apple-flow-gradient-2);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 300% 100%;
+  animation: apple-text-gradient-flow 3s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.apple-accent-text {
+  font-family: var(--apple-font-text);
+  font-weight: var(--apple-font-weight-semibold);
+  background: var(--apple-flow-gradient-3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 250% 100%;
+  animation: apple-text-gradient-flow 2.5s ease-in-out infinite;
+  animation-delay: 1s;
+}

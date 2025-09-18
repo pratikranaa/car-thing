@@ -1,0 +1,249 @@
+/* Apple Design System Typography */
+/* SF Pro Font Family with Apple's Typography Scale */
+
+/* Using System Fonts - Apple's fallback approach */
+/* This provides the same visual experience without requiring font files */
+
+:root {
+  /* Apple Font Families - Using System Fonts */
+  --apple-font-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --apple-font-text: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --apple-font-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+
+  /* Apple Font Weights */
+  --apple-font-weight-light: 300;
+  --apple-font-weight-regular: 400;
+  --apple-font-weight-medium: 500;
+  --apple-font-weight-semibold: 600;
+  --apple-font-weight-bold: 700;
+
+  /* Apple Typography Scale (based on 8pt grid) */
+  --apple-text-xs: 0.75rem;    /* 12px */
+  --apple-text-sm: 0.875rem;   /* 14px */
+  --apple-text-base: 1rem;     /* 16px */
+  --apple-text-lg: 1.125rem;   /* 18px */
+  --apple-text-xl: 1.25rem;    /* 20px */
+  --apple-text-2xl: 1.5rem;    /* 24px */
+  --apple-text-3xl: 1.875rem;  /* 30px */
+  --apple-text-4xl: 2.25rem;   /* 36px */
+  --apple-text-5xl: 3rem;      /* 48px */
+  --apple-text-6xl: 3.75rem;   /* 60px */
+  --apple-text-7xl: 4.5rem;    /* 72px */
+  --apple-text-8xl: 6rem;      /* 96px */
+  --apple-text-9xl: 8rem;      /* 128px */
+
+  /* Apple Line Heights */
+  --apple-leading-none: 1;
+  --apple-leading-tight: 1.25;
+  --apple-leading-snug: 1.375;
+  --apple-leading-normal: 1.5;
+  --apple-leading-relaxed: 1.625;
+  --apple-leading-loose: 2;
+
+  /* Apple Letter Spacing */
+  --apple-tracking-tighter: -0.05em;
+  --apple-tracking-tight: -0.025em;
+  --apple-tracking-normal: 0em;
+  --apple-tracking-wide: 0.025em;
+  --apple-tracking-wider: 0.05em;
+  --apple-tracking-widest: 0.1em;
+}
+
+/* Apple Base Typography */
+body {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-base);
+  font-weight: var(--apple-font-weight-regular);
+  line-height: var(--apple-leading-normal);
+  color: var(--apple-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Apple Heading Styles */
+.apple-heading-1,
+.apple-h1 {
+  font-family: var(--apple-font-display);
+  font-size: var(--apple-text-8xl);
+  font-weight: var(--apple-font-weight-bold);
+  line-height: var(--apple-leading-none);
+  letter-spacing: var(--apple-tracking-tighter);
+  color: var(--apple-text-primary);
+}
+
+.apple-heading-2,
+.apple-h2 {
+  font-family: var(--apple-font-display);
+  font-size: var(--apple-text-6xl);
+  font-weight: var(--apple-font-weight-semibold);
+  line-height: var(--apple-leading-tight);
+  letter-spacing: var(--apple-tracking-tight);
+  color: var(--apple-text-primary);
+}
+
+.apple-heading-3,
+.apple-h3 {
+  font-family: var(--apple-font-display);
+  font-size: var(--apple-text-4xl);
+  font-weight: var(--apple-font-weight-semibold);
+  line-height: var(--apple-leading-tight);
+  letter-spacing: var(--apple-tracking-tight);
+  color: var(--apple-text-primary);
+}
+
+.apple-heading-4,
+.apple-h4 {
+  font-family: var(--apple-font-display);
+  font-size: var(--apple-text-2xl);
+  font-weight: var(--apple-font-weight-medium);
+  line-height: var(--apple-leading-snug);
+  letter-spacing: var(--apple-tracking-normal);
+  color: var(--apple-text-primary);
+}
+
+.apple-heading-5,
+.apple-h5 {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-xl);
+  font-weight: var(--apple-font-weight-medium);
+  line-height: var(--apple-leading-snug);
+  letter-spacing: var(--apple-tracking-normal);
+  color: var(--apple-text-primary);
+}
+
+.apple-heading-6,
+.apple-h6 {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-lg);
+  font-weight: var(--apple-font-weight-medium);
+  line-height: var(--apple-leading-normal);
+  letter-spacing: var(--apple-tracking-normal);
+  color: var(--apple-text-primary);
+}
+
+/* Apple Body Text Styles */
+.apple-body-large {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-xl);
+  font-weight: var(--apple-font-weight-regular);
+  line-height: var(--apple-leading-relaxed);
+  color: var(--apple-text-primary);
+}
+
+.apple-body {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-base);
+  font-weight: var(--apple-font-weight-regular);
+  line-height: var(--apple-leading-normal);
+  color: var(--apple-text-primary);
+}
+
+.apple-body-small {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-sm);
+  font-weight: var(--apple-font-weight-regular);
+  line-height: var(--apple-leading-normal);
+  color: var(--apple-text-secondary);
+}
+
+.apple-caption {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-xs);
+  font-weight: var(--apple-font-weight-regular);
+  line-height: var(--apple-leading-normal);
+  color: var(--apple-text-tertiary);
+}
+
+/* Apple Display Text (for hero sections) */
+.apple-display-large {
+  font-family: var(--apple-font-display);
+  font-size: var(--apple-text-9xl);
+  font-weight: var(--apple-font-weight-bold);
+  line-height: var(--apple-leading-none);
+  letter-spacing: var(--apple-tracking-tighter);
+  color: var(--apple-text-primary);
+}
+
+.apple-display-medium {
+  font-family: var(--apple-font-display);
+  font-size: var(--apple-text-7xl);
+  font-weight: var(--apple-font-weight-semibold);
+  line-height: var(--apple-leading-none);
+  letter-spacing: var(--apple-tracking-tight);
+  color: var(--apple-text-primary);
+}
+
+.apple-display-small {
+  font-family: var(--apple-font-display);
+  font-size: var(--apple-text-5xl);
+  font-weight: var(--apple-font-weight-medium);
+  line-height: var(--apple-leading-tight);
+  letter-spacing: var(--apple-tracking-normal);
+  color: var(--apple-text-primary);
+}
+
+/* Apple Responsive Typography */
+@media (max-width: 768px) {
+  .apple-heading-1,
+  .apple-h1 {
+    font-size: var(--apple-text-6xl);
+  }
+  
+  .apple-heading-2,
+  .apple-h2 {
+    font-size: var(--apple-text-4xl);
+  }
+  
+  .apple-heading-3,
+  .apple-h3 {
+    font-size: var(--apple-text-3xl);
+  }
+  
+  .apple-display-large {
+    font-size: var(--apple-text-6xl);
+  }
+  
+  .apple-display-medium {
+    font-size: var(--apple-text-5xl);
+  }
+  
+  .apple-display-small {
+    font-size: var(--apple-text-4xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .apple-heading-1,
+  .apple-h1 {
+    font-size: var(--apple-text-4xl);
+  }
+  
+  .apple-heading-2,
+  .apple-h2 {
+    font-size: var(--apple-text-3xl);
+  }
+  
+  .apple-display-large {
+    font-size: var(--apple-text-4xl);
+  }
+  
+  .apple-display-medium {
+    font-size: var(--apple-text-3xl);
+  }
+}
+
+/* Apple Text Utilities */
+.apple-text-center { text-align: center; }
+.apple-text-left { text-align: left; }
+.apple-text-right { text-align: right; }
+.apple-text-justify { text-align: justify; }
+
+.apple-font-light { font-weight: var(--apple-font-weight-light); }
+.apple-font-regular { font-weight: var(--apple-font-weight-regular); }
+.apple-font-medium { font-weight: var(--apple-font-weight-medium); }
+.apple-font-semibold { font-weight: var(--apple-font-weight-semibold); }
+.apple-font-bold { font-weight: var(--apple-font-weight-bold); }
+
+.apple-tracking-tight { letter-spacing: var(--apple-tracking-tight); }
+.apple-tracking-normal { letter-spacing: var(--apple-tracking-normal); }
+.apple-tracking-wide { letter-spacing: var(--apple-tracking-wide); }

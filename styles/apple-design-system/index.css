@@ -1,0 +1,31 @@
+/* Apple Design System - Main Entry Point */
+/* Import all Apple design system modules */
+
+/* Foundation - Must be imported first */
+@import './foundation.css';
+
+/* Core Systems */
+@import './colors.css';
+@import './typography.css';
+@import './animations.css';
+@import './navigation.css';
+@import './buttons.css';
+@import './cards.css';
+@import './hero.css';
+@import './sections.css';
+
+/* Apple Design System is now ready to use */
+/* 
+Usage in your components:
+- Use CSS custom properties: var(--apple-color-primary)
+- Use utility classes: .apple-heading-1, .apple-text-primary
+- Use spacing: var(--apple-spacing-lg)
+- Use shadows: var(--apple-shadow-md)
+- Use border radius: var(--apple-radius-lg)
+- Use flowing text: <AppleFlowingText>, <AppleGradientText>
+- Use animations: .animate-flow-horizontal, .apple-hero-text
+- Use navigation: .apple-nav, .apple-nav-link, .apple-nav-cta
+- Use buttons: <AppleButton>, <AppleCTAButton>, <AppleButtonGroup>
+- Use cards: <AppleCard>, <AppleFeatureCard>, <AppleBlogCard>, <AppleProductCard>
+- Use hero: .apple-hero-section, .apple-hero-content, .apple-stat-card
+*/

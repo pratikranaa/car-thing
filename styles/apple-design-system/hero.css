@@ -1,0 +1,291 @@
+/* Apple Hero Section Styles */
+/* Based on Apple.com hero section design patterns */
+
+.apple-hero-section {
+  position: relative;
+  background: var(--apple-bg-primary);
+  padding: var(--apple-spacing-5xl) 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.apple-hero-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center top,
+    rgba(0, 122, 255, 0.1) 0%,
+    rgba(88, 86, 214, 0.05) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.apple-hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--apple-spacing-3xl);
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Apple Hero Heading */
+.apple-hero-heading {
+  margin-bottom: var(--apple-spacing-lg);
+}
+
+.apple-hero-primary-text {
+  display: block;
+  margin-bottom: var(--apple-spacing-md);
+  animation-delay: 0.2s;
+}
+
+.apple-hero-secondary-text {
+  display: block;
+  animation-delay: 0.6s;
+}
+
+/* Apple Hero Subtitle */
+.apple-hero-subtitle {
+  max-width: 800px;
+  margin: 0 auto;
+  opacity: 0;
+  animation: fade-in var(--apple-duration-slow) var(--apple-ease-out) 1s forwards;
+}
+
+.apple-hero-subtitle p {
+  color: var(--apple-text-secondary);
+  font-size: var(--apple-text-xl);
+  line-height: var(--apple-leading-relaxed);
+}
+
+/* Apple Hero Actions */
+.apple-hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--apple-spacing-md);
+  align-items: center;
+  opacity: 0;
+  animation: fade-in var(--apple-duration-slow) var(--apple-ease-out) 1.4s forwards;
+}
+
+@media (min-width: 640px) {
+  .apple-hero-actions {
+    flex-direction: row;
+    gap: var(--apple-spacing-lg);
+  }
+}
+
+/* Apple Hero Stats */
+.apple-hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--apple-spacing-lg);
+  width: 100%;
+  max-width: 800px;
+  margin-top: var(--apple-spacing-2xl);
+}
+
+@media (min-width: 768px) {
+  .apple-hero-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.apple-stat-card {
+  text-align: center;
+  transition: all var(--apple-duration-normal) var(--apple-ease-out);
+}
+
+.apple-stat-card:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.apple-stat-number {
+  font-family: var(--apple-font-display);
+  font-size: var(--apple-text-3xl);
+  font-weight: var(--apple-font-weight-bold);
+  line-height: var(--apple-leading-tight);
+  margin-bottom: var(--apple-spacing-xs);
+}
+
+.apple-stat-label {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-sm);
+  font-weight: var(--apple-font-weight-medium);
+  color: var(--apple-text-tertiary);
+  line-height: var(--apple-leading-normal);
+}
+
+/* Responsive Typography */
+@media (max-width: 1024px) {
+  .apple-hero-section {
+    padding: var(--apple-spacing-4xl) 0;
+    min-height: 90vh;
+  }
+  
+  .apple-hero-content {
+    gap: var(--apple-spacing-2xl);
+  }
+  
+  .apple-hero-subtitle p {
+    font-size: var(--apple-text-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  .apple-hero-section {
+    padding: var(--apple-spacing-3xl) 0;
+    min-height: 80vh;
+  }
+  
+  .apple-hero-content {
+    gap: var(--apple-spacing-xl);
+  }
+  
+  .apple-hero-subtitle p {
+    font-size: var(--apple-text-base);
+  }
+  
+  .apple-stat-number {
+    font-size: var(--apple-text-2xl);
+  }
+  
+  .apple-stat-label {
+    font-size: var(--apple-text-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .apple-hero-section {
+    padding: var(--apple-spacing-2xl) 0;
+  }
+  
+  .apple-hero-actions {
+    width: 100%;
+  }
+  
+  .apple-hero-actions .apple-button {
+    width: 100%;
+    max-width: 280px;
+  }
+  
+  .apple-hero-stats {
+    gap: var(--apple-spacing-md);
+  }
+}
+
+/* Apple Hero Animations */
+@keyframes apple-hero-text-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.apple-hero-heading h1 {
+  animation: apple-hero-text-entrance var(--apple-duration-slower) var(--apple-ease-out) forwards;
+}
+
+/* Apple Hero Background Effects */
+.apple-hero-section::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    rgba(0, 122, 255, 0.03) 60deg,
+    rgba(88, 86, 214, 0.03) 120deg,
+    rgba(175, 82, 222, 0.03) 180deg,
+    rgba(255, 45, 146, 0.03) 240deg,
+    rgba(255, 149, 0, 0.03) 300deg,
+    transparent 360deg
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: apple-hero-bg-rotate 60s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes apple-hero-bg-rotate {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .apple-hero-section::after {
+    animation: none;
+  }
+  
+  .apple-hero-heading h1 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  
+  .apple-hero-subtitle,
+  .apple-hero-actions {
+    animation: none;
+    opacity: 1;
+  }
+  
+  .apple-stat-card:hover {
+    transform: none;
+  }
+}
+
+/* High Performance Mode */
+.apple-hero-section,
+.apple-hero-content,
+.apple-stat-card {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Dark Mode Adjustments */
+@media (prefers-color-scheme: dark) {
+  .apple-hero-section::before {
+    background: radial-gradient(
+      ellipse at center top,
+      rgba(0, 122, 255, 0.15) 0%,
+      rgba(88, 86, 214, 0.08) 50%,
+      transparent 100%
+    );
+  }
+  
+  .apple-hero-section::after {
+    background: conic-gradient(
+      from 0deg at 50% 50%,
+      transparent 0deg,
+      rgba(0, 122, 255, 0.05) 60deg,
+      rgba(88, 86, 214, 0.05) 120deg,
+      rgba(175, 82, 222, 0.05) 180deg,
+      rgba(255, 45, 146, 0.05) 240deg,
+      rgba(255, 149, 0, 0.05) 300deg,
+      transparent 360deg
+    );
+  }
+}

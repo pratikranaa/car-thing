@@ -1,0 +1,180 @@
+/* Apple Design System Foundation */
+/* CSS Custom Properties for Apple's Design Language */
+
+:root {
+  /* Apple's 8pt Grid System */
+  --apple-grid-base: 8px;
+  --apple-spacing-xs: calc(var(--apple-grid-base) * 0.5); /* 4px */
+  --apple-spacing-sm: var(--apple-grid-base); /* 8px */
+  --apple-spacing-md: calc(var(--apple-grid-base) * 2); /* 16px */
+  --apple-spacing-lg: calc(var(--apple-grid-base) * 3); /* 24px */
+  --apple-spacing-xl: calc(var(--apple-grid-base) * 4); /* 32px */
+  --apple-spacing-2xl: calc(var(--apple-grid-base) * 6); /* 48px */
+  --apple-spacing-3xl: calc(var(--apple-grid-base) * 8); /* 64px */
+  --apple-spacing-4xl: calc(var(--apple-grid-base) * 12); /* 96px */
+  --apple-spacing-5xl: calc(var(--apple-grid-base) * 16); /* 128px */
+
+  /* Apple Section Spacing */
+  --apple-section-padding-mobile: var(--apple-spacing-3xl);
+  --apple-section-padding-tablet: calc(var(--apple-grid-base) * 10); /* 80px */
+  --apple-section-padding-desktop: calc(var(--apple-grid-base) * 14); /* 112px */
+
+  /* Apple Container Widths */
+  --apple-container-sm: 640px;
+  --apple-container-md: 768px;
+  --apple-container-lg: 1024px;
+  --apple-container-xl: 1280px;
+  --apple-container-2xl: 1440px;
+
+  /* Apple Border Radius */
+  --apple-radius-xs: 4px;
+  --apple-radius-sm: 6px;
+  --apple-radius-md: 8px;
+  --apple-radius-lg: 12px;
+  --apple-radius-xl: 16px;
+  --apple-radius-2xl: 20px;
+  --apple-radius-3xl: 24px;
+
+  /* Apple Shadows */
+  --apple-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --apple-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --apple-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --apple-shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.08), 0 4px 6px rgba(0, 0, 0, 0.04);
+  --apple-shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+  --apple-shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.12);
+
+  /* Apple Z-Index Scale */
+  --apple-z-dropdown: 1000;
+  --apple-z-sticky: 1020;
+  --apple-z-fixed: 1030;
+  --apple-z-modal-backdrop: 1040;
+  --apple-z-modal: 1050;
+  --apple-z-popover: 1060;
+  --apple-z-tooltip: 1070;
+  --apple-z-toast: 1080;
+
+  /* Apple Transition Durations */
+  --apple-duration-fast: 150ms;
+  --apple-duration-normal: 200ms;
+  --apple-duration-slow: 300ms;
+  --apple-duration-slower: 500ms;
+
+  /* Apple Easing Functions */
+  --apple-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --apple-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --apple-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --apple-ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  /* Apple Breakpoints */
+  --apple-breakpoint-sm: 640px;
+  --apple-breakpoint-md: 768px;
+  --apple-breakpoint-lg: 1024px;
+  --apple-breakpoint-xl: 1280px;
+  --apple-breakpoint-2xl: 1536px;
+}
+
+/* Apple Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  line-height: 1.5;
+  text-rendering: optimizeSpeed;
+}
+
+/* Apple Focus Management */
+:focus {
+  outline: 2px solid var(--apple-color-focus);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Apple Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Apple Container Utilities */
+.apple-container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--apple-spacing-md);
+  padding-right: var(--apple-spacing-md);
+}
+
+.apple-container-sm {
+  max-width: var(--apple-container-sm);
+}
+
+.apple-container-md {
+  max-width: var(--apple-container-md);
+}
+
+.apple-container-lg {
+  max-width: var(--apple-container-lg);
+}
+
+.apple-container-xl {
+  max-width: var(--apple-container-xl);
+}
+
+.apple-container-2xl {
+  max-width: var(--apple-container-2xl);
+}
+
+@media (min-width: 640px) {
+  .apple-container {
+    padding-left: var(--apple-spacing-lg);
+    padding-right: var(--apple-spacing-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .apple-container {
+    padding-left: var(--apple-spacing-xl);
+    padding-right: var(--apple-spacing-xl);
+  }
+}
+
+/* Apple Section Spacing */
+.apple-section {
+  padding-top: var(--apple-section-padding-mobile);
+  padding-bottom: var(--apple-section-padding-mobile);
+}
+
+@media (min-width: 768px) {
+  .apple-section {
+    padding-top: var(--apple-section-padding-tablet);
+    padding-bottom: var(--apple-section-padding-tablet);
+  }
+}
+
+@media (min-width: 1024px) {
+  .apple-section {
+    padding-top: var(--apple-section-padding-desktop);
+    padding-bottom: var(--apple-section-padding-desktop);
+  }
+}

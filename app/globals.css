@@ -2,6 +2,46 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Import Apple Design System */
+@import '../styles/apple-design-system/index.css';
+
+:root {
+  /* Legacy color mappings to Apple colors for compatibility */
+  --color-primary: var(--apple-blue);
+  --color-primary-hover: var(--apple-blue-dark);
+  --color-primary-light: var(--apple-blue-light);
+  --color-white: var(--apple-color-white);
+  
+  /* Map old gray scale to Apple grays */
+  --color-gray-50: var(--apple-gray-50);
+  --color-gray-100: var(--apple-gray-100);
+  --color-gray-200: var(--apple-gray-200);
+  --color-gray-300: var(--apple-gray-300);
+  --color-gray-400: var(--apple-gray-400);
+  --color-gray-500: var(--apple-gray-500);
+  --color-gray-600: var(--apple-gray-600);
+  --color-gray-700: var(--apple-gray-700);
+  --color-gray-800: var(--apple-gray-800);
+  --color-gray-900: var(--apple-gray-900);
+  
+  /* Map old shadows to Apple shadows */
+  --shadow-sm: var(--apple-shadow-sm);
+  --shadow-md: var(--apple-shadow-md);
+  --shadow-lg: var(--apple-shadow-lg);
+  --shadow-xl: var(--apple-shadow-xl);
+  
+  /* Map old radius to Apple radius */
+  --radius-sm: var(--apple-radius-sm);
+  --radius-md: var(--apple-radius-md);
+  --radius-lg: var(--apple-radius-lg);
+  --radius-xl: var(--apple-radius-xl);
+  
+  /* Map old spacing to Apple spacing */
+  --spacing-section: var(--apple-spacing-4xl);
+  --spacing-component: var(--apple-spacing-xl);
+  --spacing-element: var(--apple-spacing-md);
+}
+
 @layer base {
   * {
     @apply scroll-smooth;
@@ -9,115 +49,356 @@
   
   body {
     @apply antialiased;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
     min-height: 100vh;
+    font-family: var(--apple-font-text);
+    background-color: var(--apple-bg-primary);
+    color: var(--apple-text-primary);
+    font-size: var(--apple-text-base);
+    line-height: var(--apple-leading-normal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Apple Typography for HTML Elements */
+  h1 {
+    font-family: var(--apple-font-display);
+    font-size: var(--apple-text-6xl);
+    font-weight: var(--apple-font-weight-bold);
+    line-height: var(--apple-leading-tight);
+    letter-spacing: var(--apple-tracking-tight);
+    color: var(--apple-text-primary);
+  }
+
+  h2 {
+    font-family: var(--apple-font-display);
+    font-size: var(--apple-text-4xl);
+    font-weight: var(--apple-font-weight-semibold);
+    line-height: var(--apple-leading-tight);
+    letter-spacing: var(--apple-tracking-tight);
+    color: var(--apple-text-primary);
+  }
+
+  h3 {
+    font-family: var(--apple-font-display);
+    font-size: var(--apple-text-2xl);
+    font-weight: var(--apple-font-weight-medium);
+    line-height: var(--apple-leading-snug);
+    color: var(--apple-text-primary);
+  }
+
+  h4 {
+    font-family: var(--apple-font-text);
+    font-size: var(--apple-text-xl);
+    font-weight: var(--apple-font-weight-medium);
+    line-height: var(--apple-leading-snug);
+    color: var(--apple-text-primary);
+  }
+
+  h5 {
+    font-family: var(--apple-font-text);
+    font-size: var(--apple-text-lg);
+    font-weight: var(--apple-font-weight-medium);
+    line-height: var(--apple-leading-normal);
+    color: var(--apple-text-primary);
+  }
+
+  h6 {
+    font-family: var(--apple-font-text);
+    font-size: var(--apple-text-base);
+    font-weight: var(--apple-font-weight-medium);
+    line-height: var(--apple-leading-normal);
+    color: var(--apple-text-primary);
+  }
+
+  p {
+    font-family: var(--apple-font-text);
+    font-size: var(--apple-text-base);
+    font-weight: var(--apple-font-weight-regular);
+    line-height: var(--apple-leading-relaxed);
+    color: var(--apple-text-primary);
+  }
+
+  /* Responsive Typography */
+  @media (max-width: 768px) {
+    h1 {
+      font-size: var(--apple-text-4xl);
+    }
+    
+    h2 {
+      font-size: var(--apple-text-3xl);
+    }
+    
+    h3 {
+      font-size: var(--apple-text-xl);
+    }
+  }
+
+  @media (max-width: 480px) {
+    h1 {
+      font-size: var(--apple-text-3xl);
+    }
+    
+    h2 {
+      font-size: var(--apple-text-2xl);
+    }
   }
   
-  /* Liquid Glass Base */
-  .glass {
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+  /* Apple Card Base */
+  .clean-card {
+    background: var(--apple-bg-elevated);
+    border-radius: var(--apple-radius-lg);
+    box-shadow: var(--apple-shadow-md);
+    border: 1px solid var(--apple-border-primary);
+    transition: all var(--apple-duration-normal) var(--apple-ease-out);
   }
   
-  .glass-dark {
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    background: rgba(0, 0, 0, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+  .clean-card:hover {
+    box-shadow: var(--apple-shadow-lg);
+    transform: translateY(-2px);
   }
 }
 
 @layer components {
-  /* Liquid Glass Card */
-  .liquid-card {
-    @apply glass rounded-2xl shadow-2xl transition-all duration-500 ease-out;
-    box-shadow: 
-      0 8px 32px rgba(31, 38, 135, 0.37),
-      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  /* Apple Button Variants */
+  .btn-primary {
+    font-family: var(--apple-font-text);
+    font-size: var(--apple-text-base);
+    font-weight: var(--apple-font-weight-medium);
+    background-color: var(--apple-blue);
+    color: var(--apple-color-white);
+    padding: var(--apple-spacing-md) var(--apple-spacing-lg);
+    border-radius: var(--apple-radius-lg);
+    border: none;
+    transition: all var(--apple-duration-normal) var(--apple-ease-out);
+    box-shadow: var(--apple-shadow-sm);
+    cursor: pointer;
   }
   
-  .liquid-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 
-      0 20px 40px rgba(31, 38, 135, 0.5),
-      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  .btn-primary:hover {
+    background-color: var(--apple-blue-dark);
+    box-shadow: var(--apple-shadow-md);
+    transform: translateY(-1px);
   }
   
-  /* Animated Gradient Text */
-  .gradient-text {
-    @apply bg-gradient-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent;
-    background-size: 200% 200%;
-    animation: gradient-shift 3s ease infinite;
+  .btn-secondary {
+    font-family: var(--apple-font-text);
+    font-size: var(--apple-text-base);
+    font-weight: var(--apple-font-weight-medium);
+    background-color: var(--apple-bg-elevated);
+    color: var(--apple-text-primary);
+    padding: var(--apple-spacing-md) var(--apple-spacing-lg);
+    border-radius: var(--apple-radius-lg);
+    border: 1px solid var(--apple-border-primary);
+    transition: all var(--apple-duration-normal) var(--apple-ease-out);
+    box-shadow: var(--apple-shadow-sm);
+    cursor: pointer;
   }
   
-  /* Floating Animation */
-  .float {
-    animation: float 6s ease-in-out infinite;
+  .btn-secondary:hover {
+    background-color: var(--apple-bg-secondary);
+    box-shadow: var(--apple-shadow-md);
+    transform: translateY(-1px);
   }
   
-  /* Pulse Glow */
-  .pulse-glow {
-    animation: pulse-glow 2s ease-in-out infinite alternate;
+  .btn-outline {
+    font-family: var(--apple-font-text);
+    font-size: var(--apple-text-base);
+    font-weight: var(--apple-font-weight-medium);
+    background-color: transparent;
+    color: var(--apple-blue);
+    padding: var(--apple-spacing-md) var(--apple-spacing-lg);
+    border-radius: var(--apple-radius-lg);
+    border: 1px solid var(--apple-blue);
+    transition: all var(--apple-duration-normal) var(--apple-ease-out);
+    cursor: pointer;
   }
   
-  /* Interactive Button */
-  .liquid-button {
-    @apply glass rounded-full px-6 py-3 font-medium transition-all duration-300;
-    box-shadow: 0 4px 15px rgba(31, 38, 135, 0.4);
+  .btn-outline:hover {
+    background-color: var(--apple-blue);
+    color: var(--apple-color-white);
   }
   
-  .liquid-button:hover {
+  /* Apple Navigation */
+  .clean-nav {
+    background-color: var(--apple-bg-elevated);
+    border-bottom: 1px solid var(--apple-border-primary);
+    position: sticky;
+    top: 0;
+    z-index: var(--apple-z-sticky);
+    box-shadow: var(--apple-shadow-sm);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  
+  /* Apple Feature Card */
+  .feature-card {
+    background: var(--apple-bg-elevated);
+    border-radius: var(--apple-radius-lg);
+    box-shadow: var(--apple-shadow-md);
+    border: 1px solid var(--apple-border-primary);
+    padding: var(--apple-spacing-2xl);
+    text-align: center;
+    transition: all var(--apple-duration-normal) var(--apple-ease-out);
+  }
+
+  .feature-card:hover {
+    box-shadow: var(--apple-shadow-lg);
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(31, 38, 135, 0.6);
   }
   
-  /* Navigation Glass */
-  .nav-glass {
-    @apply glass sticky top-0 z-50;
-    backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
+  /* Apple Blog Card */
+  .blog-card {
+    background: var(--apple-bg-elevated);
+    border-radius: var(--apple-radius-lg);
+    box-shadow: var(--apple-shadow-md);
+    border: 1px solid var(--apple-border-primary);
+    overflow: hidden;
+    transition: all var(--apple-duration-normal) var(--apple-ease-out);
+  }
+
+  .blog-card:hover {
+    box-shadow: var(--apple-shadow-lg);
+    transform: translateY(-2px);
+  }
+  
+  /* Apple Form Input */
+  .form-input {
+    width: 100%;
+    padding: var(--apple-spacing-md) var(--apple-spacing-lg);
+    border: 1px solid var(--apple-border-primary);
+    border-radius: var(--apple-radius-lg);
+    background: var(--apple-bg-elevated);
+    font-family: var(--apple-font-text);
+    font-size: var(--apple-text-base);
+    color: var(--apple-text-primary);
+    transition: all var(--apple-duration-normal) var(--apple-ease-out);
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: var(--apple-blue);
+    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.1);
+  }
+  
+  /* Apple Text Styles */
+  .text-primary {
+    color: var(--apple-blue);
+  }
+  
+  .text-muted {
+    color: var(--apple-text-secondary);
+  }
+
+  /* Apple Gradient Utilities */
+  .apple-gradient-text {
+    background: var(--apple-gradient-blue-purple);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+  }
+
+  /* Ensure normal text is visible */
+  .apple-button-text,
+  .apple-card-title,
+  .apple-card-description,
+  .apple-nav-link,
+  .apple-nav-cta {
+    -webkit-text-fill-color: unset !important;
+    background-clip: unset !important;
+    -webkit-background-clip: unset !important;
+  }
+
+  .apple-gradient-bg-blue-purple {
+    background: var(--apple-gradient-blue-purple);
+  }
+
+  .apple-gradient-bg-purple-pink {
+    background: var(--apple-gradient-purple-pink);
+  }
+
+  .apple-gradient-bg-pink-orange {
+    background: var(--apple-gradient-pink-orange);
+  }
+
+  .apple-gradient-bg-blue-cyan {
+    background: var(--apple-gradient-blue-cyan);
+  }
+
+  .apple-gradient-bg-green-teal {
+    background: var(--apple-gradient-green-teal);
+  }
+
+  /* Apple Flowing Gradient Backgrounds */
+  .apple-flow-bg-1 {
+    background: var(--apple-flow-gradient-1);
+    background-size: 400% 100%;
+  }
+
+  .apple-flow-bg-2 {
+    background: var(--apple-flow-gradient-2);
+    background-size: 400% 100%;
+  }
+
+  .apple-flow-bg-3 {
+    background: var(--apple-flow-gradient-3);
+    background-size: 400% 100%;
   }
 }
 
 @layer utilities {
-  .backdrop-blur-hover {
-    @apply transition-all duration-300 hover:backdrop-blur-lg;
+  /* Clean Hover Effects */
+  .hover-lift {
+    @apply transition-all duration-200 hover:-translate-y-1;
   }
   
-  /* Text Shadows for Glass Effect */
-  .text-shadow-glass {
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  .hover-lift:hover {
+    box-shadow: var(--shadow-lg);
   }
   
-  /* Morphism Shadow */
-  .morphism-shadow {
-    box-shadow: 
-      20px 20px 60px rgba(31, 38, 135, 0.2),
-      -20px -20px 60px rgba(255, 255, 255, 0.1);
+  /* Focus States */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+  }
+  
+  /* Text Utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Apple Container Utilities */
+  .container-narrow {
+    max-width: var(--apple-container-md);
+    margin: 0 auto;
+    padding: 0 var(--apple-spacing-md);
+  }
+  
+  .container-wide {
+    max-width: var(--apple-container-xl);
+    margin: 0 auto;
+    padding: 0 var(--apple-spacing-md);
+  }
+
+  @media (min-width: 640px) {
+    .container-narrow,
+    .container-wide {
+      padding: 0 var(--apple-spacing-lg);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-narrow,
+    .container-wide {
+      padding: 0 var(--apple-spacing-xl);
+    }
   }
 }
 
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-}
-
-@keyframes pulse-glow {
-  0% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.4); }
-  100% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.8); }
-}
-
+/* Apple Animations */
 @keyframes fade-in {
   from { 
     opacity: 0; 
-    transform: translateY(20px); 
+    transform: translateY(10px); 
   }
   to { 
     opacity: 1; 
@@ -125,18 +406,113 @@
   }
 }
 
-/* Animation Delays */
-.animation-delay-2000 {
-  animation-delay: 2s;
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-.animation-delay-4000 {
-  animation-delay: 4s;
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
+/* Apple Flowing Color Animations */
+@keyframes apple-flow-horizontal {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes apple-gradient-shift {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes apple-text-gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes apple-underline-flow {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Apple Animation Classes */
 .animate-fade-in {
-  animation: fade-in 0.6s ease-out forwards;
+  animation: fade-in var(--apple-duration-slow) var(--apple-ease-out) forwards;
 }
+
+.animate-slide-in {
+  animation: slide-in var(--apple-duration-normal) var(--apple-ease-out) forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in var(--apple-duration-fast) var(--apple-ease-out) forwards;
+}
+
+/* Apple Flowing Animation Classes */
+.animate-flow-horizontal {
+  animation: apple-flow-horizontal 4s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  animation: apple-gradient-shift 6s ease-in-out infinite;
+}
+
+.animate-text-gradient-flow {
+  animation: apple-text-gradient-flow 3s ease-in-out infinite;
+}
+
+.animate-underline-flow {
+  animation: apple-underline-flow 2s ease-in-out infinite;
+}
+
+/* Animation Delays */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
 
 /* Line Clamp Utility */
 .line-clamp-2 {
@@ -153,9 +529,14 @@
   overflow: hidden;
 }
 
-/* Responsive Text Sizes */
-@media (max-width: 640px) {
-  .gradient-text {
-    background-size: 100% 100%;
-  }
-}
+/* Typography Scale */
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+.text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+.text-5xl { font-size: 3rem; line-height: 1; }
+.text-6xl { font-size: 3.75rem; line-height: 1; }

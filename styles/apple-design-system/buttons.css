@@ -1,0 +1,292 @@
+/* Apple Button System */
+/* Based on Apple's Human Interface Guidelines */
+
+/* Base Button Styles */
+.apple-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--apple-spacing-sm);
+  font-family: var(--apple-font-text);
+  font-weight: var(--apple-font-weight-medium);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all var(--apple-duration-fast) var(--apple-ease-out);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.apple-button:focus-visible {
+  outline: 2px solid var(--apple-blue);
+  outline-offset: 2px;
+}
+
+/* Button Sizes */
+.apple-button-small {
+  font-size: var(--apple-text-sm);
+  padding: var(--apple-spacing-sm) var(--apple-spacing-md);
+  border-radius: var(--apple-radius-md);
+  min-height: 32px;
+}
+
+.apple-button-medium {
+  font-size: var(--apple-text-base);
+  padding: var(--apple-spacing-md) var(--apple-spacing-lg);
+  border-radius: var(--apple-radius-lg);
+  min-height: 44px;
+}
+
+.apple-button-large {
+  font-size: var(--apple-text-lg);
+  padding: var(--apple-spacing-lg) var(--apple-spacing-xl);
+  border-radius: var(--apple-radius-xl);
+  min-height: 56px;
+}
+
+/* Button Variants */
+
+/* Primary Button - Apple Blue */
+.apple-button-primary {
+  background: var(--apple-gradient-blue-purple);
+  color: var(--apple-color-white);
+  box-shadow: var(--apple-shadow-sm);
+}
+
+.apple-button-primary:hover:not(.apple-button-disabled) {
+  background: var(--apple-blue-dark);
+  box-shadow: var(--apple-shadow-md);
+  transform: translateY(-1px);
+}
+
+.apple-button-primary:active:not(.apple-button-disabled) {
+  transform: translateY(0);
+  box-shadow: var(--apple-shadow-sm);
+}
+
+/* Secondary Button - White with border */
+.apple-button-secondary {
+  background-color: var(--apple-bg-elevated);
+  color: var(--apple-text-primary);
+  border: 1px solid var(--apple-border-primary);
+  box-shadow: var(--apple-shadow-xs);
+}
+
+.apple-button-secondary:hover:not(.apple-button-disabled) {
+  background-color: var(--apple-bg-secondary);
+  border-color: var(--apple-border-secondary);
+  box-shadow: var(--apple-shadow-sm);
+  transform: translateY(-1px);
+}
+
+.apple-button-secondary:active:not(.apple-button-disabled) {
+  transform: translateY(0);
+  background-color: var(--apple-bg-tertiary);
+}
+
+/* Tertiary Button - Subtle background */
+.apple-button-tertiary {
+  background-color: var(--apple-bg-secondary);
+  color: var(--apple-text-primary);
+  border: none;
+}
+
+.apple-button-tertiary:hover:not(.apple-button-disabled) {
+  background-color: var(--apple-bg-tertiary);
+  transform: translateY(-1px);
+}
+
+.apple-button-tertiary:active:not(.apple-button-disabled) {
+  transform: translateY(0);
+  background-color: var(--apple-border-primary);
+}
+
+/* Outline Button - Border only */
+.apple-button-outline {
+  background-color: transparent;
+  color: var(--apple-blue);
+  border: 1px solid var(--apple-blue);
+}
+
+.apple-button-outline:hover:not(.apple-button-disabled) {
+  background-color: var(--apple-blue);
+  color: var(--apple-color-white);
+  transform: translateY(-1px);
+}
+
+.apple-button-outline:active:not(.apple-button-disabled) {
+  transform: translateY(0);
+}
+
+/* Ghost Button - No background */
+.apple-button-ghost {
+  background-color: transparent;
+  color: var(--apple-blue);
+  border: none;
+}
+
+.apple-button-ghost:hover:not(.apple-button-disabled) {
+  background-color: var(--apple-bg-secondary);
+  transform: translateY(-1px);
+}
+
+.apple-button-ghost:active:not(.apple-button-disabled) {
+  transform: translateY(0);
+  background-color: var(--apple-bg-tertiary);
+}
+
+/* Button States */
+.apple-button-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.apple-button-loading {
+  cursor: wait;
+}
+
+.apple-button-full-width {
+  width: 100%;
+}
+
+/* Button Content */
+.apple-button-text {
+  transition: opacity var(--apple-duration-fast) var(--apple-ease-out);
+}
+
+.apple-button-text-loading {
+  opacity: 0;
+}
+
+.apple-button-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+}
+
+.apple-button-icon-left {
+  margin-right: var(--apple-spacing-xs);
+}
+
+.apple-button-icon-right {
+  margin-left: var(--apple-spacing-xs);
+}
+
+/* Loading Spinner */
+.apple-button-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.apple-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: apple-spin 1s linear infinite;
+}
+
+@keyframes apple-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Button Groups */
+.apple-button-group {
+  display: inline-flex;
+  border-radius: var(--apple-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--apple-shadow-sm);
+}
+
+.apple-button-group .apple-button {
+  border-radius: 0;
+  border-right: 1px solid var(--apple-border-primary);
+}
+
+.apple-button-group .apple-button:first-child {
+  border-top-left-radius: var(--apple-radius-lg);
+  border-bottom-left-radius: var(--apple-radius-lg);
+}
+
+.apple-button-group .apple-button:last-child {
+  border-top-right-radius: var(--apple-radius-lg);
+  border-bottom-right-radius: var(--apple-radius-lg);
+  border-right: none;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .apple-button-large {
+    font-size: var(--apple-text-base);
+    padding: var(--apple-spacing-md) var(--apple-spacing-lg);
+    min-height: 44px;
+  }
+  
+  .apple-button-medium {
+    font-size: var(--apple-text-sm);
+    padding: var(--apple-spacing-sm) var(--apple-spacing-md);
+    min-height: 40px;
+  }
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .apple-button-primary {
+    background: var(--apple-blue);
+    border: 2px solid var(--apple-blue-dark);
+  }
+  
+  .apple-button-secondary {
+    border-width: 2px;
+  }
+  
+  .apple-button-outline {
+    border-width: 2px;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  .apple-button {
+    transition: none;
+  }
+  
+  .apple-button:hover:not(.apple-button-disabled) {
+    transform: none;
+  }
+  
+  .apple-spinner {
+    animation: none;
+  }
+}
+
+/* Dark Mode Adjustments */
+@media (prefers-color-scheme: dark) {
+  .apple-button-secondary {
+    background-color: var(--apple-bg-elevated);
+    border-color: var(--apple-border-primary);
+  }
+  
+  .apple-button-tertiary {
+    background-color: var(--apple-bg-secondary);
+  }
+  
+  .apple-button-ghost:hover:not(.apple-button-disabled) {
+    background-color: var(--apple-bg-secondary);
+  }
+}

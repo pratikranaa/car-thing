@@ -1,0 +1,155 @@
+/* Apple Design System Colors */
+/* Based on Apple's Human Interface Guidelines and apple.com */
+
+:root {
+  /* Apple Neutral Colors */
+  --apple-color-black: #000000;
+  --apple-color-white: #ffffff;
+  
+  /* Apple Gray Scale */
+  --apple-gray-50: #f9f9f9;
+  --apple-gray-100: #f5f5f7;
+  --apple-gray-200: #e8e8ed;
+  --apple-gray-300: #d2d2d7;
+  --apple-gray-400: #aeaeb2;
+  --apple-gray-500: #8e8e93;
+  --apple-gray-600: #636366;
+  --apple-gray-700: #48484a;
+  --apple-gray-800: #2c2c2e;
+  --apple-gray-900: #1c1c1e;
+  --apple-gray-950: #1d1d1f;
+
+  /* Apple System Colors */
+  --apple-blue: #007aff;
+  --apple-blue-light: #5ac8fa;
+  --apple-blue-dark: #0051d5;
+  --apple-indigo: #5856d6;
+  --apple-purple: #af52de;
+  --apple-pink: #ff2d92;
+  --apple-red: #ff3b30;
+  --apple-orange: #ff9500;
+  --apple-yellow: #ffcc02;
+  --apple-green: #30d158;
+  --apple-mint: #00c7be;
+  --apple-teal: #40c8e0;
+  --apple-cyan: #64d2ff;
+
+  /* Apple Semantic Colors */
+  --apple-color-primary: var(--apple-blue);
+  --apple-color-secondary: var(--apple-gray-600);
+  --apple-color-success: var(--apple-green);
+  --apple-color-warning: var(--apple-orange);
+  --apple-color-error: var(--apple-red);
+  --apple-color-info: var(--apple-blue-light);
+
+  /* Apple Text Colors */
+  --apple-text-primary: var(--apple-gray-950);
+  --apple-text-secondary: var(--apple-gray-600);
+  --apple-text-tertiary: var(--apple-gray-500);
+  --apple-text-quaternary: var(--apple-gray-400);
+  --apple-text-inverse: var(--apple-color-white);
+
+  /* Apple Background Colors */
+  --apple-bg-primary: var(--apple-color-white);
+  --apple-bg-secondary: var(--apple-gray-50);
+  --apple-bg-tertiary: var(--apple-gray-100);
+  --apple-bg-elevated: var(--apple-color-white);
+  --apple-bg-overlay: rgba(0, 0, 0, 0.4);
+
+  /* Apple Border Colors */
+  --apple-border-primary: var(--apple-gray-200);
+  --apple-border-secondary: var(--apple-gray-300);
+  --apple-border-focus: var(--apple-blue);
+
+  /* Apple Focus Color */
+  --apple-color-focus: var(--apple-blue);
+
+  /* Apple Gradient Definitions */
+  --apple-gradient-blue-purple: linear-gradient(135deg, var(--apple-blue) 0%, var(--apple-indigo) 100%);
+  --apple-gradient-purple-pink: linear-gradient(135deg, var(--apple-purple) 0%, var(--apple-pink) 100%);
+  --apple-gradient-pink-orange: linear-gradient(135deg, var(--apple-pink) 0%, var(--apple-orange) 100%);
+  --apple-gradient-blue-cyan: linear-gradient(135deg, var(--apple-blue) 0%, var(--apple-cyan) 100%);
+  --apple-gradient-green-teal: linear-gradient(135deg, var(--apple-green) 0%, var(--apple-teal) 100%);
+  
+  /* Apple Flowing Gradient Colors for Animations */
+  --apple-flow-gradient-1: linear-gradient(90deg, 
+    var(--apple-blue) 0%, 
+    var(--apple-indigo) 25%, 
+    var(--apple-purple) 50%, 
+    var(--apple-pink) 75%, 
+    var(--apple-blue) 100%
+  );
+  
+  --apple-flow-gradient-2: linear-gradient(90deg, 
+    var(--apple-pink) 0%, 
+    var(--apple-orange) 25%, 
+    var(--apple-yellow) 50%, 
+    var(--apple-green) 75%, 
+    var(--apple-pink) 100%
+  );
+  
+  --apple-flow-gradient-3: linear-gradient(90deg, 
+    var(--apple-cyan) 0%, 
+    var(--apple-blue) 25%, 
+    var(--apple-indigo) 50%, 
+    var(--apple-purple) 75%, 
+    var(--apple-cyan) 100%
+  );
+
+  /* Apple Multi-Stop Gradients for Complex Effects */
+  --apple-rainbow-gradient: linear-gradient(90deg,
+    var(--apple-red) 0%,
+    var(--apple-orange) 16.66%,
+    var(--apple-yellow) 33.33%,
+    var(--apple-green) 50%,
+    var(--apple-blue) 66.66%,
+    var(--apple-indigo) 83.33%,
+    var(--apple-purple) 100%
+  );
+}
+
+/* Dark Mode Support (Apple's approach) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Dark Mode Text Colors */
+    --apple-text-primary: var(--apple-color-white);
+    --apple-text-secondary: var(--apple-gray-400);
+    --apple-text-tertiary: var(--apple-gray-500);
+    --apple-text-quaternary: var(--apple-gray-600);
+    --apple-text-inverse: var(--apple-gray-950);
+
+    /* Dark Mode Background Colors */
+    --apple-bg-primary: var(--apple-gray-950);
+    --apple-bg-secondary: var(--apple-gray-900);
+    --apple-bg-tertiary: var(--apple-gray-800);
+    --apple-bg-elevated: var(--apple-gray-900);
+    --apple-bg-overlay: rgba(0, 0, 0, 0.6);
+
+    /* Dark Mode Border Colors */
+    --apple-border-primary: var(--apple-gray-800);
+    --apple-border-secondary: var(--apple-gray-700);
+  }
+}
+
+/* Apple Color Utility Classes */
+.apple-text-primary { color: var(--apple-text-primary); }
+.apple-text-secondary { color: var(--apple-text-secondary); }
+.apple-text-tertiary { color: var(--apple-text-tertiary); }
+.apple-text-quaternary { color: var(--apple-text-quaternary); }
+.apple-text-inverse { color: var(--apple-text-inverse); }
+
+.apple-bg-primary { background-color: var(--apple-bg-primary); }
+.apple-bg-secondary { background-color: var(--apple-bg-secondary); }
+.apple-bg-tertiary { background-color: var(--apple-bg-tertiary); }
+.apple-bg-elevated { background-color: var(--apple-bg-elevated); }
+
+.apple-border-primary { border-color: var(--apple-border-primary); }
+.apple-border-secondary { border-color: var(--apple-border-secondary); }
+.apple-border-focus { border-color: var(--apple-border-focus); }
+
+/* Apple Gradient Background Classes */
+.apple-gradient-blue-purple { background: var(--apple-gradient-blue-purple); }
+.apple-gradient-purple-pink { background: var(--apple-gradient-purple-pink); }
+.apple-gradient-pink-orange { background: var(--apple-gradient-pink-orange); }
+.apple-gradient-blue-cyan { background: var(--apple-gradient-blue-cyan); }
+.apple-gradient-green-teal { background: var(--apple-gradient-green-teal); }

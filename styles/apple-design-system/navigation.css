@@ -1,0 +1,268 @@
+/* Apple Navigation Styles */
+/* Based on Apple.com navigation design */
+
+.apple-nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--apple-z-sticky);
+  background-color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: all var(--apple-duration-normal) var(--apple-ease-out);
+  height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.apple-nav-scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-bottom-color: var(--apple-border-primary);
+  box-shadow: var(--apple-shadow-sm);
+}
+
+.apple-nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--apple-spacing-lg);
+}
+
+/* Apple Logo */
+.apple-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: transform var(--apple-duration-fast) var(--apple-ease-out);
+}
+
+.apple-logo:hover {
+  transform: scale(1.02);
+}
+
+.apple-logo-text {
+  font-family: var(--apple-font-display);
+  font-size: var(--apple-text-xl);
+  font-weight: var(--apple-font-weight-semibold);
+  color: var(--apple-text-primary);
+  letter-spacing: var(--apple-tracking-tight);
+}
+
+/* Apple Navigation Links */
+.apple-nav-links {
+  display: none;
+  align-items: center;
+  gap: var(--apple-spacing-xl);
+}
+
+@media (min-width: 1024px) {
+  .apple-nav-links {
+    display: flex;
+  }
+}
+
+.apple-nav-link {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-base);
+  font-weight: var(--apple-font-weight-regular);
+  color: var(--apple-text-primary);
+  text-decoration: none;
+  padding: var(--apple-spacing-sm) var(--apple-spacing-md);
+  border-radius: var(--apple-radius-md);
+  transition: all var(--apple-duration-fast) var(--apple-ease-out);
+  position: relative;
+}
+
+.apple-nav-link:hover {
+  color: var(--apple-blue);
+  background-color: var(--apple-bg-secondary);
+}
+
+.apple-nav-link:active {
+  transform: scale(0.98);
+}
+
+/* Apple CTA Button */
+.apple-nav-cta {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-sm);
+  font-weight: var(--apple-font-weight-medium);
+  color: var(--apple-color-white);
+  background-color: var(--apple-blue);
+  text-decoration: none;
+  padding: var(--apple-spacing-sm) var(--apple-spacing-lg);
+  border-radius: var(--apple-radius-lg);
+  transition: all var(--apple-duration-fast) var(--apple-ease-out);
+  border: none;
+  cursor: pointer;
+}
+
+.apple-nav-cta:hover {
+  background-color: var(--apple-blue-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--apple-shadow-md);
+}
+
+.apple-nav-cta:active {
+  transform: translateY(0);
+}
+
+/* Apple Mobile Menu Button */
+.apple-menu-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--apple-duration-fast) var(--apple-ease-out);
+  border-radius: var(--apple-radius-md);
+}
+
+.apple-menu-button:hover {
+  background-color: var(--apple-bg-secondary);
+}
+
+@media (min-width: 1024px) {
+  .apple-menu-button {
+    display: none;
+  }
+}
+
+/* Apple Hamburger Icon */
+.apple-hamburger {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.apple-hamburger-line {
+  width: 100%;
+  height: 1px;
+  background-color: var(--apple-text-primary);
+  transition: all var(--apple-duration-normal) var(--apple-ease-out);
+  transform-origin: center;
+}
+
+.apple-hamburger-line-1-open {
+  transform: translateY(8.5px) rotate(45deg);
+}
+
+.apple-hamburger-line-2-open {
+  opacity: 0;
+}
+
+.apple-hamburger-line-3-open {
+  transform: translateY(-8.5px) rotate(-45deg);
+}
+
+/* Apple Mobile Navigation */
+.apple-mobile-nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--apple-bg-elevated);
+  border-bottom: 1px solid var(--apple-border-primary);
+  box-shadow: var(--apple-shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all var(--apple-duration-normal) var(--apple-ease-out);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.apple-mobile-nav-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@media (min-width: 1024px) {
+  .apple-mobile-nav {
+    display: none;
+  }
+}
+
+.apple-mobile-nav-content {
+  padding: var(--apple-spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--apple-spacing-md);
+}
+
+.apple-mobile-nav-link {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-lg);
+  font-weight: var(--apple-font-weight-regular);
+  color: var(--apple-text-primary);
+  text-decoration: none;
+  padding: var(--apple-spacing-md);
+  border-radius: var(--apple-radius-lg);
+  transition: all var(--apple-duration-fast) var(--apple-ease-out);
+  display: block;
+}
+
+.apple-mobile-nav-link:hover {
+  background-color: var(--apple-bg-secondary);
+  color: var(--apple-blue);
+}
+
+.apple-mobile-nav-cta {
+  font-family: var(--apple-font-text);
+  font-size: var(--apple-text-lg);
+  font-weight: var(--apple-font-weight-medium);
+  color: var(--apple-color-white);
+  background-color: var(--apple-blue);
+  text-decoration: none;
+  padding: var(--apple-spacing-md) var(--apple-spacing-lg);
+  border-radius: var(--apple-radius-lg);
+  transition: all var(--apple-duration-fast) var(--apple-ease-out);
+  text-align: center;
+  margin-top: var(--apple-spacing-md);
+  display: block;
+}
+
+.apple-mobile-nav-cta:hover {
+  background-color: var(--apple-blue-dark);
+}
+
+/* Apple Navigation Responsive Adjustments */
+@media (max-width: 1023px) {
+  .apple-nav-content {
+    padding: 0 var(--apple-spacing-md);
+  }
+}
+
+@media (max-width: 767px) {
+  .apple-logo-text {
+    font-size: var(--apple-text-lg);
+  }
+  
+  .apple-nav-content {
+    padding: 0 var(--apple-spacing-sm);
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .apple-nav {
+    background-color: rgba(28, 28, 30, 0.8);
+  }
+  
+  .apple-nav-scrolled {
+    background-color: rgba(28, 28, 30, 0.95);
+  }
+  
+  .apple-mobile-nav {
+    background-color: var(--apple-bg-elevated);
+  }
+}
